@@ -1,10 +1,10 @@
 Summary:	TV player
 Name:		freetuxtv
 Version:	0.6.6
-Release:	3
+Release:	4
 License:	GPLv2+
 Group:		Video
-Url:		https://freetuxtv.googlecode.com
+Url:		https://github.com/freetuxtv/freetuxtv
 Source0:	http://freetuxtv.googlecode.com/files/%{name}-%{version}.tar.gz
 Source1:	freetuxtv-ru.po
 Source2:	freetuxtv-ru.gmo
