@@ -50,7 +50,10 @@ export CXX=g++
 # GNU libtool macros plus slibtool's stub ltmain.sh never create the .la files.
 export ACLOCAL_PATH=/usr/share/slibtool
 autoreconf -fi
-%configure2_5x --with-gtk=2.0
+# configure.ac disables shared libraries, and the configure macro disables
+# static ones. slibtool then sets its driver to false. Keep the static libs
+# that the binary links in.
+%configure2_5x --with-gtk=2.0 --enable-static --disable-shared
 %make
 
 %install
