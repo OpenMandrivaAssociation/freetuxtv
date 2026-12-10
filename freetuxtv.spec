@@ -11,7 +11,6 @@ Source2:	freetuxtv-ru.gmo
 Patch0:         freetuxtv-0.6.6-fbsd-gtk2-fix.patch
 BuildRequires:	autoconf
 BuildRequires:	automake
-BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires:	intltool
@@ -48,6 +47,8 @@ cp %{SOURCE2} po/ru.gmo
 %build
 export CC=gcc
 export CXX=g++
+# GNU libtool macros plus slibtool's stub ltmain.sh never create the .la files.
+export ACLOCAL_PATH=/usr/share/slibtool
 autoreconf -fi
 %configure2_5x --with-gtk=2.0
 %make
