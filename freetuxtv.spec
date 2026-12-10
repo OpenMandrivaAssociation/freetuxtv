@@ -43,6 +43,9 @@ French languages in the world (Canada, Switzerland, Belgium, etc...).
 cp %{SOURCE1} po/ru.po
 cp %{SOURCE2} po/ru.gmo
 %autopatch -p1
+# g_return_if_fail() is a bare return. This function returns a state.
+sed -i '/GtkLibvlcState gtkstate = GTK_LIBVLC_STATE_NOTHING_SPECIAL;/,/g_return_if_fail(priv->initialized == TRUE);/ s/g_return_if_fail(priv->initialized == TRUE);/g_return_val_if_fail(priv->initialized == TRUE, gtkstate);/' \
+	lib/libvlc-gtk/gtk-libvlc-media-player.c
 
 %build
 export CC=gcc
